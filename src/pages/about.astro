@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/BlogPost.astro';
+---
+
+<Layout
+	title="About"
+	description="About jimages and this blog."
+	pubDate={new Date()}
+>
+	<p>
+		This site is a notebook of technical writing by <strong>jimages</strong>. I use it to
+		think through problems in public — usually about software systems, language runtimes,
+		performance, and the occasional ML internal.
+	</p>
+
+	<p>
+		Posts here aim for primary-source rigor over speed. I cite specs, runtime sources, and
+		actual measurements wherever possible. If a claim isn't backed by something you can check,
+		it should be marked as a hypothesis.
+	</p>
+
+	<h2>Elsewhere</h2>
+	<ul>
+		<li><a href="https://github.com/jimages">GitHub</a></li>
+		<li><a href="/rss.xml">RSS feed</a></li>
+	</ul>
+
+	<h2>Colophon</h2>
+	<p>
+		Built with <a href="https://astro.build">Astro</a>, deployed on GitHub Pages.
+		Source on <a href="https://github.com/jimages/jimages.github.io">GitHub</a>.
+	</p>
+</Layout>
