@@ -1,0 +1,151 @@
+---
+title: 'A test page for code, math, and diagrams'
+description: 'Exercises every prose feature this site supports — syntax-highlighted code, KaTeX math, Mermaid diagrams, and inline figures.'
+pubDate: '2026-05-22'
+---
+
+import Figure from '../../components/Figure.astro';
+
+This post exists only to exercise the site's prose pipeline. It will be
+unlisted from the home feed once real essays start filling in.
+
+## Inline elements
+
+Body copy in **Newsreader** with `inline code` set in JetBrains Mono.
+Links look [like this](https://example.com). Math inline:
+$E = mc^2$ should render on the same line.
+
+Display math:
+
+$$
+\hat{p}(x) = \frac{1}{n} \sum_{i=1}^{n} \mathbf{1}\!\left[X_i \le x\right]
+$$
+
+## Syntax highlighting
+
+A plain Python block:
+
+```python
+def is_prime(n: int) -> bool:
+    if n < 2:
+        return False
+    for p in range(2, int(n ** 0.5) + 1):
+        if n % p == 0:
+            return False
+    return True
+```
+
+With **line markers** and a **title**:
+
+```rust title="src/scheduler.rs" {3-5} ins={8} del={9}
+fn schedule(tasks: &mut Vec<Task>) {
+    tasks.sort_by_key(|t| t.priority);
+    for task in tasks.iter_mut() {
+        task.assign_worker();
+        task.dispatch();
+    }
+    // tighten the loop:
+    tasks.retain(|t| !t.completed());
+    tasks.retain(|t| t.completed() == false);
+}
+```
+
+A **diff** block:
+
+```diff lang="ts"
+ function handle(req: Request) {
+-  return process(req.body);
++  if (!req.body) throw new Error('empty body');
++  return process(req.body);
+ }
+```
+
+## Diagrams
+
+A Mermaid sequence diagram. It's rendered client-side as SVG by a tiny
+loader that only fires when a `pre.mermaid` element exists on the page.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant E as Edge
+    participant O as Origin
+
+    C->>E: GET /post
+    E->>O: GET /post (cache miss)
+    O-->>E: 200 + Cache-Control
+    E-->>C: 200 (HIT next time)
+```
+
+A flowchart:
+
+```mermaid
+flowchart LR
+    A[Parse] --> B{Cached?}
+    B -- yes --> C[Return]
+    B -- no  --> D[Fetch] --> E[Store] --> C
+```
+
+## Figures
+
+For data charts, architecture diagrams, or ASCII boxes, drop them inside
+a `<Figure>` so they get a uniform frame and a caption. Render plots
+elsewhere (matplotlib, Plot, Vega) and paste the SVG, or hand-write SVG
+for small things.
+
+<Figure caption="Throughput vs. concurrency (synthetic benchmark).">
+  <svg viewBox="0 0 320 180" width="320" height="180" role="img" aria-label="Throughput rises sublinearly with concurrency">
+    <g fill="none" stroke="currentColor" stroke-width="1">
+      <line x1="40" y1="150" x2="300" y2="150" />
+      <line x1="40" y1="20" x2="40" y2="150" />
+    </g>
+    <g fill="#555555" font-family="JetBrains Mono, monospace" font-size="9">
+      <text x="40" y="165" text-anchor="middle">1</text>
+      <text x="105" y="165" text-anchor="middle">2</text>
+      <text x="170" y="165" text-anchor="middle">4</text>
+      <text x="235" y="165" text-anchor="middle">8</text>
+      <text x="300" y="165" text-anchor="middle">16</text>
+      <text x="32" y="153" text-anchor="end">0</text>
+      <text x="32" y="88"  text-anchor="end">5k</text>
+      <text x="32" y="25"  text-anchor="end">10k</text>
+    </g>
+    <polyline
+      fill="none"
+      stroke="#1a49a1"
+      stroke-width="1.5"
+      points="40,140 105,105 170,70 235,45 300,32"
+    />
+    <g fill="#1a49a1">
+      <circle cx="40" cy="140" r="2.5" />
+      <circle cx="105" cy="105" r="2.5" />
+      <circle cx="170" cy="70" r="2.5" />
+      <circle cx="235" cy="45" r="2.5" />
+      <circle cx="300" cy="32" r="2.5" />
+    </g>
+  </svg>
+</Figure>
+
+<Figure caption="Request path on cache miss.">
+<pre>{`  ┌────────┐    ┌────────┐    ┌──────────┐
+  │ Client │──▶ │  Edge  │──▶ │  Origin  │
+  └────────┘    └────────┘    └──────────┘
+                     │              │
+                     │   cache hit  │
+                     ◀──────────────┘`}</pre>
+</Figure>
+
+## Tables
+
+| Strategy        | Build cost | Runtime cost | Notes               |
+| --------------- | ---------- | ------------ | ------------------- |
+| inline-svg      | high       | none         | needs Playwright    |
+| pre-mermaid     | none       | small JS     | what this site uses |
+| static image    | manual     | none         | paste exported PNG  |
+
+## Blockquote
+
+> If you can't measure it, you can't improve it.
+> — attributed to Lord Kelvin (probably never said it)
+
+That's everything the prose pipeline supports.

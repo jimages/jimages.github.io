@@ -125,7 +125,8 @@ code {
 	border-radius: 2px;
 }
 
-pre {
+/* Expressive Code owns block-level code rendering; only style the fallback. */
+pre:not(.mermaid):not(.expressive-code *):not([class*='language-']) {
 	font-family: var(--font-mono);
 	font-size: 0.8125rem;
 	line-height: 1.55;
@@ -137,11 +138,87 @@ pre {
 	overflow-x: auto;
 }
 
-pre code {
-	background: none;
+.expressive-code {
+	margin: 1.5em 0;
+	font-size: 0.8125rem;
+}
+
+/* Figures, mermaid, math */
+
+.figure {
+	margin: 2em 0;
+}
+.figure-body {
+	border: 1px solid var(--rule);
+	border-radius: 2px;
+	padding: 1.25em;
+	background: var(--bg);
+	overflow-x: auto;
+}
+.figure-body > :first-child {
+	margin-top: 0;
+}
+.figure-body > :last-child {
+	margin-bottom: 0;
+}
+.figure-body svg,
+.figure-body img {
+	display: block;
+	margin: 0 auto;
+	max-width: 100%;
+	height: auto;
+}
+.figure-body pre {
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	margin: 0;
+	border: 0;
 	padding: 0;
-	border-radius: 0;
-	font-size: inherit;
+	background: transparent;
+	white-space: pre;
+}
+.figure-caption {
+	font-family: var(--font-sans);
+	font-size: 0.8125rem;
+	color: var(--muted);
+	margin-top: 0.5em;
+	text-align: center;
+}
+.figure-caption::before {
+	content: 'Fig. ';
+	font-weight: 500;
+	color: var(--ink);
+}
+
+pre.mermaid {
+	margin: 2em auto;
+	background: var(--bg);
+	border: 1px solid var(--rule);
+	border-radius: 2px;
+	padding: 1.25em;
+	overflow-x: auto;
+	text-align: center;
+}
+pre.mermaid:not([data-processed]) {
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	color: var(--muted);
+	white-space: pre;
+}
+
+/* KaTeX overrides — keep math the same size as body text, no scrollbar
+   gymnastics for display math. */
+.katex {
+	font-size: 1em;
+}
+.katex-display {
+	margin: 1.25em 0;
+	overflow-x: auto;
+	overflow-y: hidden;
+}
+.katex-display > .katex {
+	font-size: 1.05em;
 }
 
 table {
