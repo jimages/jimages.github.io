@@ -3,6 +3,9 @@ dist/
 # generated types
 .astro/
 
+# aidesigner run artifacts (kept local, not committed)
+.aidesigner/
+
 # dependencies
 node_modules/
 
